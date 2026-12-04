@@ -1,22 +1,29 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 
 type VideoPlayerProps = {
   src: string;
   poster: string;
   title: string;
+  /** Start playing as soon as the player mounts (used inside the video popup). */
+  autoPlay?: boolean;
 };
 
 /**
  * Shows the real video thumbnail (poster) with a large play button.
  * After the first click the native controls take over.
  */
-export default function VideoPlayer({ src, poster, title }: VideoPlayerProps) {
+export default function VideoPlayer({ src, poster, title, autoPlay = false }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (autoPlay) void play();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay]);
 
   const play = async () => {
     const video = videoRef.current;

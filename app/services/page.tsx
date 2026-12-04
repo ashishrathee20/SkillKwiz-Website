@@ -10,7 +10,7 @@ import EmployerRegistration from "@/components/employer-registeration";
 import EmployerProfile from "@/components/employer-profile";
 import EmployerAssessmentRequest from "@/components/employer-assessment-request";
 import EmployerCandidateList from "@/components/employer-candidate-list";
-import SuccessMessage from "@/components/success-message";
+import ThankYouModal from "@/components/thank-you-modal";
 
 export default function ServicesPage() {
   // Authentication state
@@ -108,14 +108,7 @@ export default function ServicesPage() {
               {/* Content Panel */}
               {userType === "employee" ? (
                 <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
-                  {employeeRegistrationSuccess ? (
-                    <SuccessMessage
-                      title="Registration Successful!"
-                      message="Your employee account has been created successfully. You can now proceed to schedule your assessment."
-                      buttonText="Continue to Assessment"
-                      onContinue={continueToEmployeeAssessment}
-                    />
-                  ) : employeeScreen === "registration" ? (
+                  {employeeScreen === "registration" ? (
                     <EmployeeRegistration
                       onNext={handleEmployeeRegistrationComplete}
                     />
@@ -126,16 +119,7 @@ export default function ServicesPage() {
               ) : (
                 <>
                   {/* Employer Screens */}
-                  {employerRegistrationSuccess ? (
-                    <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
-                      <SuccessMessage
-                        title="Registration Successful!"
-                        message="Your employer account has been created successfully. You can now access all employer features."
-                        buttonText="Continue to Profile"
-                        onContinue={continueToEmployerProfile}
-                      />
-                    </div>
-                  ) : employerScreen === "registration" ? (
+                  {employerScreen === "registration" ? (
                     <div className="bg-gradient-to-r from-[#3a4a7b]/90 to-[#9ba3b9]/90 rounded-lg p-5 sm:p-8 backdrop-blur-sm">
                       <EmployerRegistration
                         onSubmit={handleEmployerRegistrationComplete}
@@ -197,6 +181,21 @@ export default function ServicesPage() {
           )}
         </div>
       </div>
+      {/* Thank-you popups after registration; closing one continues to the next screen. */}
+      <ThankYouModal
+        open={employeeRegistrationSuccess}
+        onClose={continueToEmployeeAssessment}
+        title="Thank you for registering!"
+        message="Your employee account has been created successfully. You can now schedule your skill assessment."
+        buttonText="Continue to Assessment"
+      />
+      <ThankYouModal
+        open={employerRegistrationSuccess}
+        onClose={continueToEmployerProfile}
+        title="Thank you for registering!"
+        message="Your employer account has been created successfully. You can now access all employer features."
+        buttonText="Continue to Profile"
+      />
     </div>
   );
 }

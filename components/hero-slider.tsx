@@ -9,7 +9,6 @@ import { useSignUp } from "@/components/sign-up-provider";
 import HeroIllustration from "@/components/hero-illustration";
 
 type Slide = {
-  eyebrow: string;
   title: string;
   text: string;
   /** Path in /public, or null to show the inline SVG illustration. */
@@ -18,37 +17,34 @@ type Slide = {
 };
 
 /*
- * Banner copy. Slide 1's heading is the hero heading on skillkwiz.com.
- * The remaining copy comes from the SkillKwiz brand text used across this site.
- * Edit this array to change the banner text; nothing else needs to change.
+ * The 4 banner slides, in the same order and with the same titles as the
+ * reference site (skillkwizz-website.vercel.app). The supporting line under
+ * each title is the reference project's own slide description.
+ * Edit this array to change the banner; nothing else needs to change.
  */
 const SLIDES: Slide[] = [
   {
-    eyebrow: "SkillKwiz – How much do you know?",
-    title: "The World’s Largest Skill Assessment Library",
-    text: "Access our extensive library of skill assessments covering technical, professional, and soft skills for comprehensive candidate evaluation.",
-    image: null,
+    title: "Skill Assessment",
+    text: "Evaluate your knowledge with our comprehensive skill tests",
+    image: null, // light inline illustration (replaces the old photo)
     imageAlt: "",
   },
   {
-    eyebrow: "Secure Testing",
-    title: "Assessments in Secure Centers",
-    text: "Our testing is done in secure content-aware environments. Candidates are authenticated through multiple identification layers, including biometric verification.",
-    image: "/images/hero/secure-centers.jpg",
-    imageAlt: "Candidates taking assessments at computer workstations in a secure testing center",
-  },
-  {
-    eyebrow: "Verified Reports",
-    title: "Verified Skills, Simplified Hiring",
-    text: "SkillKwiz ensures professionals are evaluated accurately in their chosen fields, giving you instant access to verified reports—eliminating the need for lengthy technical interviews.",
-    image: "/images/hero/verified-skills.jpg",
+    title: "Quiz Excellence",
+    text: "Interactive quizzes designed by industry experts",
+    image: "/images/hero/quiz-excellence.jpg",
     imageAlt: "A hand pointing to the one candidate who stands out from a line of people",
   },
   {
-    eyebrow: "Get Started",
-    title: "Join the Talent Revolution",
-    text: "Take the first step towards transforming your hiring process. Make selections in line with our tried and tested platform.",
-    image: "/images/hero/talent-revolution.jpg",
+    title: "Learning Journey",
+    text: "Continuous improvement through personalized feedback",
+    image: "/images/hero/learning-journey.jpg",
+    imageAlt: "Candidates taking assessments at computer workstations",
+  },
+  {
+    title: "Hiring Simplified",
+    text: "Connect verified skills with the right opportunities",
+    image: "/images/hero/hiring-simplified.jpg",
     imageAlt: "A ‘Tested’ seal next to a stack of books topped with a graduation cap",
   },
 ];
@@ -142,13 +138,13 @@ export default function HeroSlider() {
                     active ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                   )}
                 >
-                  <p className="mb-3 inline-block rounded-full bg-brand-lighter/50 px-4 py-1 text-sm font-semibold text-brand">
-                    {slide.eyebrow}
+                  <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <span className="text-brand-red">{String(i + 1).padStart(2, "0")}</span> / {String(count).padStart(2, "0")}
                   </p>
-                  <Heading className="mb-4 text-3xl font-extrabold leading-tight text-brand-purple sm:text-4xl lg:text-5xl">
+                  <Heading className="mb-4 bg-gradient-to-r from-[#2f6fe4] via-[#7d8aa0] to-[#f2c312] bg-clip-text pb-1 text-4xl font-extrabold leading-tight text-transparent sm:text-5xl lg:text-6xl">
                     {slide.title}
                   </Heading>
-                  <p className="mx-auto mb-7 max-w-xl text-base text-slate-600 md:mx-0 md:text-lg">{slide.text}</p>
+                  <p className="mx-auto mb-7 max-w-xl text-base text-slate-600 md:mx-0 md:text-xl">{slide.text}</p>
                   <div className="flex flex-wrap justify-center gap-3 md:justify-start">
                     <Link href="/services" className="btn-primary">
                       Get Started
@@ -223,6 +219,9 @@ export default function HeroSlider() {
             </button>
           ))}
         </div>
+        <span className="min-w-[3.5rem] text-center text-sm font-semibold tabular-nums text-slate-500" aria-live="polite">
+          {index + 1} / {count}
+        </span>
         <button
           type="button"
           onClick={next}

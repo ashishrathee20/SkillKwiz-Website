@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import Reveal from "@/components/reveal";
+import Modal from "@/components/modal";
+import VideoPlayer from "@/components/video-player";
 import ThankYouModal from "@/components/thank-you-modal";
 import { useSignUp } from "@/components/sign-up-provider";
 
@@ -15,6 +18,7 @@ export default function LoginSection() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [popup, setPopup] = useState<Popup>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
   const { openSignUp } = useSignUp();
 
   const onSubmit = (e: FormEvent) => {
@@ -54,16 +58,36 @@ export default function LoginSection() {
     <section className="section bg-[#000c2a]">
       <Reveal variant="zoom" className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl md:flex-row">
-          {/* Left: Skill Assessment Library */}
-          <div className="flex w-full flex-col justify-center gap-8 p-8 md:w-1/2">
-            <h2 className="text-center text-3xl font-extrabold leading-tight sm:text-4xl">
-              <span className="text-[#f73e5d]">SKILL</span>
-              <br />
-              <span className="text-[#00a8e8]">ASSESSMENT</span>
-              <br />
-              <span className="text-[#e8b100]">LIBRARY</span>
-            </h2>
-            <LibraryIcons />
+          {/* Left: Skill Assessment Library – the design artwork, with a play button that opens the video. */}
+          <div className="flex w-full flex-col justify-center p-5 sm:p-8 md:w-1/2">
+            <h2 className="sr-only">Skill Assessment Library</h2>
+            <button
+              type="button"
+              onClick={() => setVideoOpen(true)}
+              className="group relative block w-full overflow-hidden rounded-xl focus-visible:outline-offset-4"
+              aria-label="Play video: Skill Assessment Library – how SkillKwiz assessments work"
+            >
+              <Image
+                src="/images/homepage/skill-assessment-library.png"
+                alt="Skill Assessment Library: targeted tests, analytics, reports and candidate insights"
+                width={661}
+                height={504}
+                sizes="(min-width: 768px) 440px, 90vw"
+                className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-slate-800/85 text-white shadow-xl transition-transform group-hover:scale-110">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-slate-800/30" aria-hidden="true" />
+                  <Play className="relative ml-1 h-7 w-7 fill-white" aria-hidden="true" />
+                </span>
+              </span>
+            </button>
+            <p className="mt-4 text-center text-sm text-slate-600">
+              Technical, professional and soft-skill assessments in one library.{" "}
+              <button type="button" onClick={() => setVideoOpen(true)} className="font-semibold text-brand hover:underline">
+                Watch the video
+              </button>
+            </p>
           </div>
 
           {/* Right: Sign-in form */}
@@ -158,6 +182,18 @@ export default function LoginSection() {
         </div>
       </Reveal>
 
+      <Modal open={videoOpen} onClose={() => setVideoOpen(false)} labelledBy="library-video-title" className="max-w-4xl p-4 sm:p-6">
+        <h2 id="library-video-title" className="mb-3 pr-10 text-lg font-bold text-brand">
+          Skill Assessment Library – how SkillKwiz works
+        </h2>
+        <VideoPlayer
+          src="/images/aboutpage/about_video.mp4"
+          poster="/images/aboutpage/about_video_poster.jpg"
+          title="How SkillKwiz makes hiring standardized and unbiased"
+          autoPlay
+        />
+      </Modal>
+
       <ThankYouModal
         open={popup !== null}
         onClose={() => setPopup(null)}
@@ -166,38 +202,6 @@ export default function LoginSection() {
         variant={popup?.variant}
       />
     </section>
-  );
-}
-
-function LibraryIcons() {
-  const stroke = { strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  return (
-    <div className="grid grid-cols-3 gap-6 justify-items-center" aria-hidden="true">
-      <svg viewBox="0 0 24 24" className="h-14 w-14 animate-float" stroke="#f73e5d" {...stroke}>
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="6" />
-        <circle cx="12" cy="12" r="2" fill="#00a8e8" stroke="#00a8e8" />
-      </svg>
-      <svg viewBox="0 0 24 24" className="h-14 w-14 animate-float-delay-1" stroke="#00a8e8" {...stroke}>
-        <path d="M18 20V10M12 20V4M6 20v-6" />
-      </svg>
-      <div className="flex h-14 w-14 animate-float-delay-2 items-center justify-center rounded-full bg-gray-200">
-        <Play className="ml-1 h-7 w-7 text-gray-700" />
-      </div>
-      <svg viewBox="0 0 24 24" className="h-14 w-14 animate-float-delay-1" stroke="#00a8e8" {...stroke}>
-        <circle cx="11" cy="11" r="8" />
-        <path d="m21 21-4.35-4.35" />
-      </svg>
-      <svg viewBox="0 0 24 24" className="h-14 w-14 animate-float-delay-2" stroke="#00a8e8" {...stroke}>
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-      <svg viewBox="0 0 24 24" className="h-14 w-14 animate-float" stroke="#e8b100" {...stroke}>
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
-      </svg>
-    </div>
   );
 }
 

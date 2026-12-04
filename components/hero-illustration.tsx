@@ -1,8 +1,17 @@
 /**
- * Light-themed "skill assessment" illustration (inline SVG, no external request).
- * Replaces the old driving-licence photo. Uses the SkillKwiz logo palette.
+ * Light-themed illustration for the "Skill Assessment" banner slide:
+ * a laptop showing a multiple-choice quiz, with a stopwatch, light bulb and plant.
+ * Inline SVG, so there is no external request and nothing to break.
  */
 export default function HeroIllustration({ className }: { className?: string }) {
+  const font = "Inter, Arial, sans-serif";
+  const options = [
+    { y: 196, label: "A", w: 150, state: "idle" },
+    { y: 232, label: "B", w: 120, state: "correct" },
+    { y: 268, label: "C", w: 160, state: "idle" },
+    { y: 304, label: "D", w: 110, state: "idle" },
+  ] as const;
+
   return (
     <svg
       viewBox="0 0 600 450"
@@ -12,115 +21,113 @@ export default function HeroIllustration({ className }: { className?: string }) 
       xmlns="http://www.w3.org/2000/svg"
     >
       <title id="hero-illustration-title">
-        Illustration of an online skill assessment with a checklist, score ring and results chart
+        Illustration of a skill assessment quiz on a laptop, with a stopwatch and a light bulb
       </title>
       <defs>
-        <linearGradient id="hi-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#eef6ff" />
-          <stop offset="1" stopColor="#fff4e6" />
+        <linearGradient id="hq-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f2f8ff" />
+          <stop offset="1" stopColor="#fff8ee" />
         </linearGradient>
-        <linearGradient id="hi-ring" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="hq-progress" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#2a8bea" />
           <stop offset="1" stopColor="#48caed" />
         </linearGradient>
-        <filter id="hi-shadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#00418d" floodOpacity="0.12" />
+        <filter id="hq-shadow" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow dx="0" dy="12" stdDeviation="14" floodColor="#00418d" floodOpacity="0.14" />
         </filter>
       </defs>
 
-      {/* Soft background shapes */}
-      <rect width="600" height="450" rx="32" fill="url(#hi-bg)" />
-      <circle cx="520" cy="80" r="70" fill="#48caed" opacity="0.15" />
-      <circle cx="70" cy="390" r="90" fill="#ff9d00" opacity="0.12" />
-      <circle cx="560" cy="400" r="40" fill="#f73c5c" opacity="0.12" />
-      <g fill="#2a8bea" opacity="0.25">
-        {[0, 1, 2, 3, 4].map((r) =>
-          [0, 1, 2, 3].map((c) => <circle key={`${r}-${c}`} cx={40 + c * 16} cy={40 + r * 16} r="2.5" />)
-        )}
-      </g>
+      {/* Background */}
+      <rect width="600" height="450" rx="32" fill="url(#hq-bg)" />
+      <circle cx="90" cy="90" r="64" fill="#48caed" opacity="0.14" />
+      <circle cx="540" cy="380" r="80" fill="#ff9d00" opacity="0.12" />
+      <circle cx="520" cy="70" r="30" fill="#f73c5c" opacity="0.1" />
+      <path d="M0 395 Q150 360 300 392 T600 380 V450 H0 Z" fill="#e6f0fb" />
 
-      {/* Main assessment card */}
-      <g filter="url(#hi-shadow)">
-        <rect x="70" y="70" width="290" height="320" rx="20" fill="#ffffff" />
-      </g>
-      <rect x="70" y="70" width="290" height="56" rx="20" fill="#00418d" />
-      <rect x="70" y="106" width="290" height="20" fill="#00418d" />
-      <circle cx="98" cy="98" r="10" fill="#f6c648" />
-      <rect x="118" y="90" width="120" height="8" rx="4" fill="#ffffff" opacity="0.9" />
-      <rect x="118" y="103" width="80" height="6" rx="3" fill="#ffffff" opacity="0.5" />
-
-      {/* Checklist rows */}
+      {/* Sparkles */}
       {[
-        { y: 152, color: "#2a8bea", w: 170, done: true },
-        { y: 202, color: "#48caed", w: 140, done: true },
-        { y: 252, color: "#ff9d00", w: 160, done: true },
-        { y: 302, color: "#f73c5c", w: 120, done: false },
-      ].map((row) => (
-        <g key={row.y}>
-          <rect x="94" y={row.y} width="28" height="28" rx="8" fill={row.done ? row.color : "#ffffff"} stroke={row.color} strokeWidth="2.5" />
-          {row.done && (
-            <path
-              d={`M101 ${row.y + 14} l5 5 l10 -11`}
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        [470, 160, "#f6c648"],
+        [130, 300, "#48caed"],
+        [545, 230, "#f73c5c"],
+      ].map(([x, y, c]) => (
+        <path
+          key={`${x}-${y}`}
+          d={`M${x} ${Number(y) - 9} L${Number(x) + 3} ${Number(y) - 3} L${Number(x) + 9} ${y} L${Number(x) + 3} ${Number(y) + 3} L${x} ${Number(y) + 9} L${Number(x) - 3} ${Number(y) + 3} L${Number(x) - 9} ${y} L${Number(x) - 3} ${Number(y) - 3} Z`}
+          fill={String(c)}
+        />
+      ))}
+
+      {/* Laptop */}
+      <g filter="url(#hq-shadow)">
+        <rect x="150" y="96" width="300" height="246" rx="16" fill="#1e3a5f" />
+        <path d="M110 342 H490 L470 368 Q466 374 458 374 H142 Q134 374 130 368 Z" fill="#cbd5e1" />
+      </g>
+      <rect x="250" y="342" width="100" height="8" rx="4" fill="#94a3b8" />
+      <rect x="162" y="108" width="276" height="222" rx="8" fill="#ffffff" />
+
+      {/* Screen: header */}
+      <text x="178" y="134" fontSize="12" fontWeight="700" fill="#00418d" fontFamily={font}>
+        Question 3 of 10
+      </text>
+      <rect x="330" y="124" width="92" height="8" rx="4" fill="#e2e8f0" />
+      <rect x="330" y="124" width="28" height="8" rx="4" fill="url(#hq-progress)" />
+      <rect x="178" y="150" width="210" height="9" rx="4.5" fill="#334155" />
+      <rect x="178" y="166" width="150" height="9" rx="4.5" fill="#94a3b8" />
+
+      {/* Screen: answer options */}
+      {options.map((o) => {
+        const correct = o.state === "correct";
+        return (
+          <g key={o.label}>
+            <rect
+              x="178"
+              y={o.y - 4}
+              width="244"
+              height="28"
+              rx="8"
+              fill={correct ? "#e8f8ef" : "#f8fafc"}
+              stroke={correct ? "#22c55e" : "#e2e8f0"}
+              strokeWidth="2"
             />
-          )}
-          <rect x="136" y={row.y + 4} width={row.w} height="8" rx="4" fill="#cbd5e1" />
-          <rect x="136" y={row.y + 18} width={row.w * 0.6} height="6" rx="3" fill="#e2e8f0" />
-        </g>
-      ))}
+            <circle cx="195" cy={o.y + 10} r="9" fill={correct ? "#22c55e" : "#ffffff"} stroke={correct ? "#22c55e" : "#94a3b8"} strokeWidth="2" />
+            {correct ? (
+              <path d={`M190 ${o.y + 10} l4 4 l7 -8`} fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <text x="195" y={o.y + 14} textAnchor="middle" fontSize="10" fontWeight="700" fill="#64748b" fontFamily={font}>
+                {o.label}
+              </text>
+            )}
+            <rect x="214" y={o.y + 6} width={o.w} height="8" rx="4" fill={correct ? "#86efac" : "#cbd5e1"} />
+          </g>
+        );
+      })}
 
-      {/* Submit button on card */}
-      <rect x="94" y="346" width="110" height="26" rx="13" fill="#f73e5d" />
-      <rect x="118" y="356" width="62" height="6" rx="3" fill="#ffffff" />
-
-      {/* Score ring card */}
-      <g filter="url(#hi-shadow)">
-        <rect x="390" y="60" width="160" height="170" rx="20" fill="#ffffff" />
+      {/* Stopwatch */}
+      <g transform="translate(500 140)">
+        <rect x="-6" y="-46" width="12" height="10" rx="3" fill="#f73c5c" />
+        <circle r="36" fill="#ffffff" stroke="#2a8bea" strokeWidth="6" filter="url(#hq-shadow)" />
+        <circle r="4" fill="#00418d" />
+        <line x1="0" y1="0" x2="0" y2="-22" stroke="#00418d" strokeWidth="4" strokeLinecap="round" />
+        <line x1="0" y1="0" x2="15" y2="8" stroke="#f73c5c" strokeWidth="3" strokeLinecap="round" />
+        {[0, 90, 180, 270].map((a) => (
+          <line key={a} x1="0" y1="-28" x2="0" y2="-24" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" transform={`rotate(${a})`} />
+        ))}
       </g>
-      <circle cx="470" cy="135" r="46" fill="none" stroke="#e2e8f0" strokeWidth="12" />
-      <circle
-        cx="470"
-        cy="135"
-        r="46"
-        fill="none"
-        stroke="url(#hi-ring)"
-        strokeWidth="12"
-        strokeLinecap="round"
-        strokeDasharray={`${2 * Math.PI * 46 * 0.85} ${2 * Math.PI * 46}`}
-        transform="rotate(-90 470 135)"
-      />
-      <text x="470" y="143" textAnchor="middle" fontSize="26" fontWeight="700" fill="#00418d" fontFamily="Inter, Arial, sans-serif">
-        85
-      </text>
-      <text x="470" y="210" textAnchor="middle" fontSize="13" fontWeight="600" fill="#64748b" fontFamily="Inter, Arial, sans-serif">
-        Percentile score
-      </text>
 
-      {/* Bar chart card */}
-      <g filter="url(#hi-shadow)">
-        <rect x="390" y="250" width="160" height="140" rx="20" fill="#ffffff" />
+      {/* Light bulb */}
+      <g transform="translate(92 168)">
+        <circle r="44" fill="#f6c648" opacity="0.18" />
+        <path d="M0 -30 a24 24 0 0 1 14 43 v9 h-28 v-9 a24 24 0 0 1 14 -43 Z" fill="#f6c648" />
+        <rect x="-12" y="24" width="24" height="7" rx="2" fill="#94a3b8" />
+        <rect x="-9" y="33" width="18" height="6" rx="3" fill="#64748b" />
+        <path d="M-6 6 l6 -8 l6 8" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      {[
-        { x: 414, h: 40, c: "#48caed" },
-        { x: 442, h: 64, c: "#2a8bea" },
-        { x: 470, h: 52, c: "#ff9d00" },
-        { x: 498, h: 84, c: "#f73c5c" },
-      ].map((b) => (
-        <rect key={b.x} x={b.x} y={366 - b.h} width="18" height={b.h} rx="5" fill={b.c} />
-      ))}
-      <line x1="406" y1="368" x2="534" y2="368" stroke="#e2e8f0" strokeWidth="2" />
 
-      {/* Verified badge */}
-      <g transform="translate(330 330)">
-        <circle r="34" fill="#f6c648" />
-        <circle r="26" fill="#ffffff" />
-        <path d="M-11 0 l7 8 l15 -16" fill="none" stroke="#00418d" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M-18 28 l-8 26 l14 -6 l8 12 l6 -26 Z" fill="#f73e5d" />
-        <path d="M18 28 l8 26 l-14 -6 l-8 12 l-6 -26 Z" fill="#2a8bea" />
+      {/* Plant */}
+      <g transform="translate(528 330)">
+        <path d="M0 0 C-30 -20 -26 -56 -6 -66 C-2 -40 4 -22 0 0 Z" fill="#22c55e" />
+        <path d="M0 0 C28 -16 30 -48 14 -60 C8 -36 2 -20 0 0 Z" fill="#16a34a" />
+        <path d="M-20 0 H20 L15 36 Q14 42 8 42 H-8 Q-14 42 -15 36 Z" fill="#ff9d00" />
       </g>
     </svg>
   );
