@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Abril_Fatface } from "next/font/google";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -48,6 +49,12 @@ const SLIDES: Slide[] = [
     imageAlt: "A ‘Tested’ seal next to a stack of books topped with a graduation cap",
   },
 ];
+
+// Heavy serif headline, as used for the hero heading on skillkwiz.com.
+const headlineFont = Abril_Fatface({ weight: "400", subsets: ["latin"], display: "swap" });
+
+/** Main banner headline, word for word from skillkwiz.com. Shown above every slide. */
+const HEADLINE = "The World’s Largest Skill Assessment Library";
 
 const AUTOPLAY_MS = 6000;
 
@@ -110,6 +117,12 @@ export default function HeroSlider() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
+      <div className="container-page pt-8 text-center md:pt-10">
+        <h1 className={cn(headlineFont.className, "text-[1.75rem] leading-tight text-[#85312f] sm:text-4xl lg:text-5xl")}>
+          {HEADLINE}
+        </h1>
+      </div>
+
       {/* Slide track: every slide has the same height (the tallest), so nothing jumps. */}
       <div
         className="flex transition-transform duration-700 motion-reduce:transition-none"
@@ -120,7 +133,7 @@ export default function HeroSlider() {
       >
         {SLIDES.map((slide, i) => {
           const active = i === index;
-          const Heading = i === 0 ? "h1" : "h2";
+          const Heading = "h2";
           return (
             <div
               key={slide.title}
@@ -131,7 +144,7 @@ export default function HeroSlider() {
               aria-hidden={!active}
               inert={!active}
             >
-              <div className="container-page grid items-center gap-8 pb-6 pt-8 md:grid-cols-2 md:gap-12 md:pb-10 md:pt-14">
+              <div className="container-page grid items-center gap-8 pb-6 pt-6 md:grid-cols-2 md:gap-12 md:pb-8 md:pt-8">
                 <div
                   className={cn(
                     "order-2 text-center transition-all delay-200 duration-700 md:order-1 md:text-left",
