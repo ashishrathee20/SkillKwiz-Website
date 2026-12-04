@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #00418d;
+  --primary-light: #335f92;
+  --primary-lighter: #c3dfff;
+  --secondary: #f73e5d;
+  --accent: #f6c648;
+  --dark: #272727;
+  --header-h: 72px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    @apply bg-white text-brand-ink antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* One spacing scale for every page section. */
+  .section {
+    @apply py-12 md:py-16;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 font-semibold text-white shadow-sm transition hover:brightness-95 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand px-6 py-[10px] font-semibold text-brand transition hover:bg-brand hover:text-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
+
+  /* Dark inputs used on the Services forms. */
+  .field-dark {
+    @apply w-full rounded bg-[#333333] px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4ECDC4];
+  }
+
+  .download-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-brand underline-offset-4 hover:underline;
+  }
+}
+
+/* Hero slider: autoplay progress in the active dot. */
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Scroll-triggered reveal animations ----------
+   Elements start hidden only when JavaScript is running, so content
+   is never stuck invisible if scripts fail to load. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+  .reveal-up {
+    transform: translateY(32px);
+  }
+  .reveal-left {
+    transform: translateX(-40px);
+  }
+  .reveal-right {
+    transform: translateX(40px);
+  }
+  .reveal-zoom {
+    transform: scale(0.94);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* "Why choose" fanned cards */
+  .fan-card {
+    opacity: 0;
+    transform: translateY(56px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1),
+      box-shadow 0.3s ease;
+  }
+  .fan.is-visible .fan-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .fan.is-visible .fan-card {
+    transform: translateY(var(--fan-y, 0)) rotate(var(--fan-r, 0deg));
+  }
+  .fan.is-visible .fan-card:hover {
+    transform: translateY(calc(var(--fan-y, 0px) - 10px)) rotate(var(--fan-r, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .fan-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

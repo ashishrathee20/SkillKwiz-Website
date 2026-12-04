@@ -1,0 +1,6 @@
+# Keep binary files byte-for-byte (PDF xref offsets break if line endings change)
+*.pdf binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.gif binary
