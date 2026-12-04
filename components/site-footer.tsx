@@ -4,7 +4,7 @@ const QUICK_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Resources" },
 ];
 
 export default function SiteFooter() {

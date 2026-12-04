@@ -8,11 +8,14 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useSignUp } from "@/components/sign-up-provider";
 
-const NAV = [
+// Same menu as the skillkwiz.com header. "Resources" opens the articles page;
+// "Investors" has no page yet, so it is shown but not clickable.
+const NAV: { href?: string; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
+  { href: "/blog", label: "Resources" },
+  { label: "Investors" },
 ];
 
 export default function SiteHeader() {
@@ -58,8 +61,20 @@ export default function SiteHeader() {
         </Link>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-1 md:flex lg:gap-3">
+        <div className="hidden items-center gap-1 whitespace-nowrap lg:flex xl:gap-3">
           {NAV.map((item) => {
+            if (!item.href) {
+              return (
+                <span
+                  key={item.label}
+                  aria-disabled="true"
+                  title="Coming soon"
+                  className="cursor-default px-3 py-2 text-[15px] font-medium text-slate-800 xl:px-4"
+                >
+                  {item.label}
+                </span>
+              );
+            }
             const active = pathname === item.href;
             return (
               <Link
@@ -67,14 +82,14 @@ export default function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative px-3 py-2 text-[15px] font-medium transition-colors lg:px-4",
+                  "group relative px-3 py-2 text-[15px] font-medium transition-colors xl:px-4",
                   active ? "text-[#c2185b]" : "text-slate-800 hover:text-brand"
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
-                    "absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-to-r from-brand to-brand-red transition-transform duration-300 lg:inset-x-4",
+                    "absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-to-r from-brand to-brand-red transition-transform duration-300 xl:inset-x-4",
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -89,7 +104,7 @@ export default function SiteHeader() {
         {/* Mobile menu button */}
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-800 hover:bg-slate-100 md:hidden"
+          className="rounded-lg p-2 text-slate-800 hover:bg-slate-100 lg:hidden"
           onClick={() => setIsMenuOpen((o) => !o)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
@@ -103,10 +118,19 @@ export default function SiteHeader() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full animate-slide-down border-b border-slate-200 bg-white shadow-lg md:hidden"
+          className="absolute inset-x-0 top-full animate-slide-down border-b border-slate-200 bg-white shadow-lg lg:hidden"
         >
           <div className="container-page flex flex-col py-3">
-            {NAV.map((item) => (
+            {NAV.map((item) =>
+              !item.href ? (
+                <span
+                  key={item.label}
+                  aria-disabled="true"
+                  className="cursor-default rounded-lg px-3 py-3 text-base font-medium text-slate-800"
+                >
+                  {item.label}
+                </span>
+              ) : (
               <Link
                 key={item.href}
                 href={item.href}
@@ -119,7 +143,8 @@ export default function SiteHeader() {
               >
                 {item.label}
               </Link>
-            ))}
+              )
+            )}
             <button type="button" onClick={signUp} className="btn-primary mt-3 w-full">
               Sign Up
             </button>
